@@ -66,7 +66,7 @@ const AboutSection = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="px-5 md:p-0 basis-[50%] flex flex-col items-start justify-between"
+            className="px-5 md:p-0 basis-[50%] flex flex-col items-start justify-between **:text-foreground!"
           >
             <motion.div variants={itemVariants}>
               <CardDescription>Hello, i&apos;m Eyuel!</CardDescription>

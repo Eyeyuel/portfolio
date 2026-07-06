@@ -67,9 +67,9 @@ export default function ContactsContent() {
             </CardDescription>
 
             <CardDescription className="flex gap-2 cursor-pointer">
-              <Link href="mailto:eyueltklu27@gmail.com" className="flex gap-2">
+              <Link href="mailto:eyueltk@gmail.com" className="flex gap-2">
                 <SiGmail className="w-5 h-5" />
-                <CardDescription>eyueltklu27@gmail.com</CardDescription>
+                <CardDescription>eyueltk@gmail.com</CardDescription>
               </Link>
             </CardDescription>
           </CardContent>

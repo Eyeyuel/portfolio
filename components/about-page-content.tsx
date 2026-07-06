@@ -107,6 +107,7 @@ export default function AboutPageContent() {
                 width={300}
                 height={200}
                 alt="face image"
+                className="w-auto h-auto"
                 src="./vercel.svg"
               />
 

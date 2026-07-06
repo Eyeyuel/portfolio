@@ -54,7 +54,7 @@ const Footer = () => {
           </div>
         </CardContent>
       </div>
-      <CardDescription className="self-center">
+      <CardDescription className="self-center text-foreground">
         © Copyright 2026. Made by Eyuel
       </CardDescription>
     </Card>

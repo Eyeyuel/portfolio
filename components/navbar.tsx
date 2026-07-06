@@ -15,6 +15,7 @@ import {
 const NavBar = () => {
   const paths = [
     { name: "home", path: "/" },
+    { name: "resume", path: "/resume" },
     { name: "works", path: "/projects" },
     { name: "about-me", path: "/about" },
     { name: "contacts", path: "/contacts" },

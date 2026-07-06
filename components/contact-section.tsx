@@ -64,7 +64,7 @@ const ContactsSection = () => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
       >
-        <Card className="md:flex-row items-end justify-end bg-transparent h-full border-none shadow-none">
+        <Card className="md:flex-row items-end justify-end bg-transparent h-full border-none shadow-none **:text-foreground">
           {/* Left side – description */}
           <motion.div variants={itemVariants} className="flex-1 self-start">
             <CardContent>
@@ -92,11 +92,11 @@ const ContactsSection = () => {
                 </CardDescription>
                 <CardDescription className="flex gap-2 cursor-pointer">
                   <Link
-                    href={`mailto:eyueltklu27@gmail.com`}
+                    href={`mailto:eyueltk@gmail.com`}
                     className="flex gap-2"
                   >
                     <SiGmail className="w-5 h-5" />
-                    <CardDescription>eyueltklu27@gmail.com</CardDescription>
+                    <CardDescription>eyueltk@gmail.com</CardDescription>
                   </Link>
                 </CardDescription>
               </CardContent>

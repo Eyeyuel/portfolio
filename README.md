@@ -31,11 +31,11 @@ This repository contains my personal portfolio website where I showcase my proje
 
 The portfolio focuses on:
 
-* Clean and modern UI/UX
-* Responsive design across all devices
-* Smooth animations and micro-interactions
-* Performance and accessibility
-* Professional presentation of projects and skills
+- Clean and modern UI/UX
+- Responsive design across all devices
+- Smooth animations and micro-interactions
+- Performance and accessibility
+- Professional presentation of projects and skills
 
 The goal of this project is to create a memorable experience while demonstrating my ability to build production-quality applications with modern web technologies.
 
@@ -43,15 +43,15 @@ The goal of this project is to create a memorable experience while demonstrating
 
 ## ✨ Features
 
-* 📱 Fully Responsive Design
-* 🌙 Dark & Light Mode
-* ⚡ Smooth Animations and Page Transitions
-* 🗂️ Project Showcase Section
-* 👨‍💻 About Me & Skills Sections
-* 🔍 SEO Optimization
-* 📝 Open Graph & Metadata Support
-* 🚀 Fast Performance and Optimized Assets
-* ❌ Custom 404 Page
+- 📱 Fully Responsive Design
+- 🌙 Dark & Light Mode
+- ⚡ Smooth Animations and Page Transitions
+- 🗂️ Project Showcase Section
+- 👨‍💻 About Me & Skills Sections
+- 🔍 SEO Optimization
+- 📝 Open Graph & Metadata Support
+- 🚀 Fast Performance and Optimized Assets
+- ❌ Custom 404 Page
 
 ---
 
@@ -149,12 +149,12 @@ src
 
 I'm currently open to:
 
-* Full-Time Opportunities
-* Freelance Projects
-* Collaborations
-* Open Source Contributions
+- Full-Time Opportunities
+- Freelance Projects
+- Collaborations
+- Open Source Contributions
 
-**Email:** [eyueltklu27@gmail.com](mailto:eyueltklu27@gmail.com)
+**Email:** [eyueltk@gmail.com](mailto:eyueltk@gmail.com)
 
 **Telegram:** @Eyuel_Teklu
 

@@ -17,8 +17,9 @@ const page = () => {
       <div className="hidden lg:block">
         <IncompleteSquare className="top-[60vh] right-0 border-r-0" />
         <IncompleteSquare className="top-[120vh] right-0 h-30 w-[60px] border-r-0" />
-        <IncompleteSquare className="top-[330vh] left-0 h-30 w-[50px] border-l-0" />
-        <DotSquare col={4} className="top-[340vh] right-0 grid-cols-4" />
+        <IncompleteSquare className="top-[230vh] left-0 h-30 w-[50px] border-l-0" />
+        <DotSquare col={4} className="top-[257vh] right-0 grid-cols-4" />
+        <DotSquare col={4} className="top-[65vh] left-0 grid-cols-4" />
         <DotSquare col={2} row={4} className="top-[110vh] left-0 grid-cols-2" />
         {/* <DotSquare col={3} row={5} className="top-[380vh] left-0 grid-cols-3" /> */}
       </div>

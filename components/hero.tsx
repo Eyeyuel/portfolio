@@ -104,7 +104,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
             >
-              <CardDescription className="text-sm md:text-base lg:mt-10">
+              <CardDescription className="text-sm text-foreground md:text-base lg:mt-10">
                 I crafts responsive websites where technologies meet creativity.
               </CardDescription>
             </motion.div>

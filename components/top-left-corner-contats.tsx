@@ -34,7 +34,7 @@ const Contacts = () => {
             </Link>
           </CardContent>
           <CardContent>
-            <Link href={`mailto:eyueltklu27@gmail.com`}>
+            <Link href={`mailto:eyueltk@gmail.com`}>
               <svg
                 role="img"
                 viewBox="0 0 24 24"
