@@ -92,8 +92,10 @@ export default function Hero() {
                 variants={textVariants}
                 className="lg:text-3xl font-semibold lg:leading-11"
               >
-                I&apos;m a <span className="text-purple">Full Stack </span> and
-                <span className="text-purple"> Mobile Developer</span>
+                I&apos;m a{" "}
+                <span className="text-purple">Full-Stack Developer</span>{" "}
+                specializing in
+                <span className="text-purple"> Next.js & NestJS</span>
               </motion.h1>
             </motion.div>
           </CardContent>
@@ -105,7 +107,9 @@ export default function Hero() {
               transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
             >
               <CardDescription className="text-sm text-foreground md:text-base lg:mt-10">
-                I crafts responsive websites where technologies meet creativity.
+                I design and develop full-stack web applications that are
+                responsive, scalable, and built with a strong focus on
+                performance and user experience.
               </CardDescription>
             </motion.div>
           </CardContent>

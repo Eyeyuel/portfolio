@@ -7,8 +7,6 @@ import ContactsSection from "@/components/contact-section";
 import Hero from "@/components/hero";
 import ProjectsSection from "@/components/project-section";
 import SkillsSection from "@/components/skills-section";
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { cn } from "@/lib/utils";
 
 const page = () => {
   return (

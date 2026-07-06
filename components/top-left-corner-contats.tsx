@@ -1,9 +1,8 @@
 "use client";
-import { Card } from "./ui/card";
-import { CardContent } from "./ui/card";
-import Link from "next/link";
-import { motion } from "motion/react";
 import { Phone } from "lucide-react";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { Card, CardContent } from "./ui/card";
 
 const Contacts = () => {
   return (
@@ -61,7 +60,7 @@ const Contacts = () => {
           </CardContent>
           <CardContent>
             <Link href={`tel:+251979409973`}>
-              <Phone fill="currentColor" strokeWidth={1} />
+              <Phone fill="currentColor" strokeWidth={0} />
             </Link>
           </CardContent>
         </Card>
