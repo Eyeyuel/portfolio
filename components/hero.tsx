@@ -126,7 +126,7 @@ export default function Hero() {
             >
               <Button
                 className="rounded-none border border-purple bg-transparent text-foreground mt-5 hover:bg-purple cursor-pointer"
-                onClick={() => router.push("/contact")}
+                onClick={() => router.push("/contacts")}
               >
                 <motion.span
                   whileHover={{ scale: 1.05 }}
