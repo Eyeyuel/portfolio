@@ -10,21 +10,48 @@ interface ResumeExperienceProps {
 }
 
 export function ResumeExperience({ experience }: ResumeExperienceProps) {
+  const primaryExperience = experience.filter(
+    (exp) => exp.category === "primary",
+  );
+  const additionalExperience = experience.filter(
+    (exp) => exp.category === "additional",
+  );
+
   return (
-    <ResumeSection title="Experience">
-      <div className="space-y-6">
-        {experience.map((exp, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-          >
-            <ExperienceCard {...exp} />
-          </motion.div>
-        ))}
-      </div>
-    </ResumeSection>
+    <>
+      <ResumeSection title="Professional Experience">
+        <div className="space-y-6">
+          {primaryExperience.map((exp, index) => (
+            <motion.div
+              key={`${exp.company}-${exp.title}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <ExperienceCard {...exp} />
+            </motion.div>
+          ))}
+        </div>
+      </ResumeSection>
+
+      {additionalExperience.length > 0 && (
+        <ResumeSection title="Additional Experience">
+          <div className="space-y-6">
+            {additionalExperience.map((exp, index) => (
+              <motion.div
+                key={`${exp.company}-${exp.title}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <ExperienceCard {...exp} />
+              </motion.div>
+            ))}
+          </div>
+        </ResumeSection>
+      )}
+    </>
   );
 }

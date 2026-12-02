@@ -1,17 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
 import { Card, CardContent, CardDescription, CardTitle } from "./ui/card";
 
 const SimpleCard = ({
   title,
   description,
+  status,
+  techStack,
   btnText,
   url,
 }: {
   title: string;
   description: string;
+  status?: string;
+  techStack?: string[];
   btnText?: string;
   url?: string;
 }) => {
@@ -19,27 +22,44 @@ const SimpleCard = ({
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.6 }}
+      viewport={{ once: true, amount: 0.25 }}
       transition={{
         type: "spring",
         stiffness: 100,
         damping: 12,
       }}
       whileHover={{ y: -5 }}
+      className="h-full"
     >
-      <Card className="rounded-none bg-transparent h-fit p-0 gap-0">
-        <CardTitle className="border-b p-2">{title}</CardTitle>
-        <CardContent className="p-2 pb-5 space-y-6">
+      <Card className="rounded-none bg-transparent h-full p-0 gap-0 flex flex-col justify-between">
+        <div>
+          <CardTitle className="border-b p-2.5 flex items-center justify-between gap-2">
+            <span>{title}</span>
+            {status && (
+              <span className="text-xs font-normal border border-purple/60 text-purple px-2 py-0.5 shrink-0">
+                {status}
+              </span>
+            )}
+          </CardTitle>
+          {techStack && techStack.length > 0 && (
+            <div className="border-b px-2.5 py-1.5 text-xs text-muted-foreground">
+              {techStack.join(", ")}
+            </div>
+          )}
+        </div>
+        <CardContent className="p-2.5 pb-5 space-y-4 flex-1 flex flex-col justify-between">
           <CardDescription className="leading-relaxed">
             {description}
           </CardDescription>
-          {btnText && (
-            <Link
-              href={url || "#"}
-              className="py-1 pr-5 pl-1 w-fit text-card-foreground text-sm border border-purple"
+          {btnText && url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 px-3 w-fit text-card-foreground text-sm border border-purple hover:bg-purple hover:text-primary-foreground transition-colors"
             >
               {btnText} &#x21ad;
-            </Link>
+            </a>
           )}
         </CardContent>
       </Card>
@@ -48,39 +68,3 @@ const SimpleCard = ({
 };
 
 export default SimpleCard;
-
-// import Link from "next/link";
-// import { Card, CardContent, CardDescription, CardTitle } from "./ui/card";
-
-// const SimpleCard = ({
-//   title,
-//   description,
-//   btnText,
-//   url,
-// }: {
-//   title: string;
-//   description: string;
-//   btnText?: string;
-//   url?: string;
-// }) => {
-//   return (
-//     <Card className="rounded-none bg-transparent h-fit p-0 gap-0">
-//       <CardTitle className="border-b p-2">{title}</CardTitle>
-//       <CardContent className="p-2 pb-5 space-y-6">
-//         <CardDescription className=" leading-relaxed">
-//           {description}
-//         </CardDescription>
-//         {btnText && (
-//           <Link
-//             href={url || "#"}
-//             className=" py-1 pr-5 pl-1 w-fit text-card-foreground text-sm border border-purple"
-//           >
-//             {btnText} &#x21ad;
-//           </Link>
-//         )}
-//       </CardContent>
-//     </Card>
-//   );
-// };
-
-// export default SimpleCard;

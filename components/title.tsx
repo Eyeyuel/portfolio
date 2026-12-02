@@ -3,15 +3,25 @@
 import { ReactNode } from "react";
 import { motion } from "motion/react";
 
+const motionHeadings = {
+  h1: motion.h1,
+  h2: motion.h2,
+  h3: motion.h3,
+};
+
 const Title = ({
   children,
   symbol = "#",
+  as = "h2",
 }: {
   children: ReactNode;
   symbol?: string;
+  as?: "h1" | "h2" | "h3";
 }) => {
+  const Heading = motionHeadings[as];
+
   return (
-    <motion.span
+    <Heading
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -24,27 +34,8 @@ const Title = ({
     >
       <span className="text-purple-500">{symbol}</span>
       {children}
-    </motion.span>
+    </Heading>
   );
 };
 
 export default Title;
-
-// import { ReactNode } from "react";
-
-// const Title = ({
-//   children,
-//   symbol = "#",
-// }: {
-//   children: ReactNode;
-//   symbol?: string;
-// }) => {
-//   return (
-//     <span className=" text-card-foreground text-xl font-semibold flex items-center pb-6">
-//       <span className="text-purple-500">{symbol}</span>
-//       {children}
-//     </span>
-//   );
-// };
-
-// export default Title;

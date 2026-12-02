@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { ResumeSection } from "./ResumeSection";
 import { ProjectCard } from "./ProjectCard";
@@ -10,10 +11,12 @@ interface ResumeProjectsProps {
 }
 
 export function ResumeProjects({ projects }: ResumeProjectsProps) {
+  const featuredProjects = projects.filter((p) => p.tier === "featured");
+
   return (
     <ResumeSection title="Projects">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
+      <div className="grid gap-6 md:grid-cols-2">
+        {featuredProjects.map((project, index) => (
           <motion.div
             key={project.title}
             initial={{ opacity: 0, y: 20 }}
@@ -24,6 +27,14 @@ export function ResumeProjects({ projects }: ResumeProjectsProps) {
             <ProjectCard {...project} />
           </motion.div>
         ))}
+      </div>
+      <div className="mt-6">
+        <Link
+          href="/projects"
+          className="inline-block text-sm text-foreground/80 hover:text-purple transition-colors"
+        >
+          View all projects (including earlier &amp; in-progress builds) →
+        </Link>
       </div>
     </ResumeSection>
   );

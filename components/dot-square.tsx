@@ -1,6 +1,15 @@
 "use client";
 import { motion } from "motion/react";
 
+const gapClasses: Record<number, string> = {
+  1: "gap-1",
+  2: "gap-2",
+  3: "gap-3",
+  4: "gap-4",
+  5: "gap-5",
+  6: "gap-6",
+};
+
 export function DotSquare({
   className,
   gap = 4,
@@ -39,7 +48,8 @@ export function DotSquare({
 
   return (
     <motion.div
-      className={`hidden absolute md:grid gap-${gap} w-fit p-2 ${
+      aria-hidden="true"
+      className={`hidden absolute md:grid ${gapClasses[gap] ?? "gap-4"} w-fit p-2 ${
         className || ""
       }`}
       variants={containerVariants}
@@ -58,35 +68,3 @@ export function DotSquare({
     </motion.div>
   );
 }
-
-// export function DotSquare({
-//   className,
-//   gap = 4,
-//   col = 5,
-//   row = 5,
-// }: {
-//   className?: string;
-//   gap?: number;
-//   col?: number;
-//   row?: number;
-// }) {
-//   const size = 5; // 5x5 grid
-//   const dots = Array.from({ length: col * row });
-
-//   return (
-//     <div
-//       // need to send grid-cols-${col} using the className prop
-//       className={`hidden absolute md:grid gap-${gap} w-fit p-2 ${
-//         className || ""
-//       }`}
-//     >
-//       {dots.map((_, i) => (
-//         <div
-//           key={i}
-//           className={`rounded-full bg-foreground`}
-//           style={{ width: 4, height: 4 }}
-//         />
-//       ))}
-//     </div>
-//   );
-// }

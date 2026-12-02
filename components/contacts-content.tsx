@@ -1,13 +1,15 @@
-// components/animated-contact-section.tsx
 "use client";
 
 import { motion } from "motion/react";
-import { CardContent, CardDescription, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
+import { CardDescription, CardTitle } from "@/components/ui/card";
 import { FaTelegramPlane } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
+import { Phone } from "lucide-react";
+import { resumeData } from "@/data/resume";
 
 export default function ContactsContent() {
+  const { personal } = resumeData;
+
   const containerVariants = {
     hidden: {},
     visible: {
@@ -36,44 +38,51 @@ export default function ContactsContent() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
-      className="grid grid-cols-1 gap-8 md:grid-cols-2 mb-8 md:mb-0"
+      className="grid grid-cols-1 gap-8 md:grid-cols-2 mb-12"
     >
-      {/* Left column – description */}
       <motion.div variants={itemVariants}>
-        <CardDescription>
-          I’m interested in freelance opportunities. However, <br /> if you have
-          other request or question, don’t <br /> hesitate to contact me
+        <CardDescription className="text-foreground/90 leading-relaxed text-sm sm:text-base">
+          I&apos;m open to full-time opportunities, freelance engineering work,
+          and technical collaborations. If you have a project, role, or
+          question, don&apos;t hesitate to reach out.
         </CardDescription>
       </motion.div>
 
-      {/* Right column – contact box */}
       <motion.div
         variants={itemVariants}
-        className="gap-5 md:gap-2 flex md:flex-row flex-col"
+        className="flex justify-start md:justify-end"
       >
-        <CardContent className="flex-1 self-center">
-          <CardContent className="w-fit p-6 border-2 ml-auto mt-auto space-y-5">
-            <CardTitle>Message me here!</CardTitle>
+        <div className="w-fit p-6 border-2 space-y-4">
+          <CardTitle>Message me here!</CardTitle>
 
-            <CardDescription className="flex gap-2 cursor-pointer">
-              <Link
-                href="https://t.me/Eyuel_Teklu"
-                target="_blank"
-                className="flex gap-2"
-              >
-                <FaTelegramPlane className="w-5 h-5" />
-                <CardDescription>Eyuel_Teklu</CardDescription>
-              </Link>
-            </CardDescription>
+          <div className="space-y-3 text-sm text-foreground">
+            <a
+              href={personal.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-purple transition-colors"
+            >
+              <FaTelegramPlane className="w-4 h-4" aria-hidden="true" />
+              <span>{personal.telegramHandle}</span>
+            </a>
 
-            <CardDescription className="flex gap-2 cursor-pointer">
-              <Link href="mailto:eyueltk@gmail.com" className="flex gap-2">
-                <SiGmail className="w-5 h-5" />
-                <CardDescription>eyueltk@gmail.com</CardDescription>
-              </Link>
-            </CardDescription>
-          </CardContent>
-        </CardContent>
+            <a
+              href={`mailto:${personal.email}`}
+              className="flex items-center gap-2 hover:text-purple transition-colors"
+            >
+              <SiGmail className="w-4 h-4" aria-hidden="true" />
+              <span>{personal.email}</span>
+            </a>
+
+            <a
+              href={`tel:${personal.phone.replace(/\s+/g, "")}`}
+              className="flex items-center gap-2 hover:text-purple transition-colors"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>{personal.phone}</span>
+            </a>
+          </div>
+        </div>
       </motion.div>
     </motion.div>
   );

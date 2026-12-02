@@ -6,7 +6,9 @@ import { CardDescription } from "./ui/card";
 const WorkTitle = () => {
   return (
     <div>
-      <Title symbol="/">projects</Title>
+      <Title as="h1" symbol="/">
+        projects
+      </Title>
 
       <motion.div
         initial={{ opacity: 0, y: 15 }}
@@ -20,7 +22,7 @@ const WorkTitle = () => {
         }}
       >
         <CardDescription className="pl-5 md:pl-0 text-card-foreground">
-          List of my projects
+          Featured full-stack systems, AI tools, mobile apps, and smaller builds
         </CardDescription>
       </motion.div>
     </div>

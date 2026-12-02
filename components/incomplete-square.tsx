@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 export function IncompleteSquare({ className }: { className?: string }) {
   return (
     <motion.div
+      aria-hidden="true"
       className={`hidden md:block absolute w-5 h-5 lg:w-20 lg:h-20 border-2 border-foreground ${
         className || ""
       }`}
@@ -13,18 +14,8 @@ export function IncompleteSquare({ className }: { className?: string }) {
         type: "spring" as const,
         stiffness: 120,
         damping: 10,
-        delay: 1.5, // appears after the main content
+        delay: 1.5,
       }}
     />
   );
 }
-
-// export function IncompleteSquare({ className }: { className?: string }) {
-//   return (
-//     <div
-//       className={`hidden md:block absolute w-5 h-5 lg:w-20 lg:h-20 border-2 border-foreground ${
-//         className || ""
-//       }`}
-//     />
-//   );
-// }

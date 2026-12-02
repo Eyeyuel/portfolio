@@ -7,42 +7,37 @@ import { ResumeSkills } from "@/components/resume/ResumeSkills";
 import { ResumeExperience } from "@/components/resume/ResumeExperience";
 import { ResumeProjects } from "@/components/resume/ResumeProjects";
 import { ResumeEducation } from "@/components/resume/ResumeEducation";
+import { ResumeCertifications } from "@/components/resume/ResumeCertifications";
+import { ResumeSoftSkills } from "@/components/resume/ResumeSoftSkills";
 import { ResumeLanguages } from "@/components/resume/ResumeLanguages";
 import { ResumeInterests } from "@/components/resume/ResumeInterests";
-import { IncompleteSquare } from "@/components/incomplete-square";
-import { DotSquare } from "@/components/dot-square";
 
 export const metadata: Metadata = {
   title: "Resume | Eyuel Teklu",
-  description: "Professional resume of Eyuel Teklu, Full‑Stack Developer",
+  description:
+    "Professional resume of Eyuel Teklu, Full-Stack Developer specializing in React, Next.js, NestJS, AI integrations, and mobile development.",
 };
 
 export default function ResumePage() {
-  // Replace with your actual PDF / Google Doc links
+  // Note: Update Google Drive doc & public/Eyuel_Teklu_Resume.pdf before publishing
   const resumeDownloadUrl =
     "https://docs.google.com/document/d/1uplA1SyONaVfGoNGC-w-uUoT1lNe96qeW9tbldG-kOc/export?format=pdf";
   const resumeViewUrl =
     "https://docs.google.com/document/d/1uplA1SyONaVfGoNGC-w-uUoT1lNe96qeW9tbldG-kOc/preview";
 
   return (
-    <main className="min-h-screen bg-background/60 backdrop-blur-[2px]">
-      {/* <div className="hidden lg:block">
-        <IncompleteSquare className="top-[60vh] right-0 border-r-0" />
-        <IncompleteSquare className="top-[120vh] right-0 h-30 w-[60px] border-r-0" />
-        <IncompleteSquare className="top-[230vh] left-0 h-30 w-[50px] border-l-0" />
-        <DotSquare col={4} className="top-[257vh] right-0 grid-cols-4" />
-        <DotSquare col={4} className="top-[65vh] left-0 grid-cols-4" />
-        <DotSquare col={2} row={4} className="top-[110vh] left-0 grid-cols-2" />
-      </div> */}
+    <div className="min-h-screen bg-background/60 backdrop-blur-[2px]">
       <ResumeActions resumeUrl={resumeDownloadUrl} viewUrl={resumeViewUrl} />
       <ResumeHero personal={resumeData.personal} />
       <ResumeSummary summary={resumeData.summary} />
-      <ResumeSkills skills={resumeData.skills} />
       <ResumeExperience experience={resumeData.experience} />
       <ResumeProjects projects={resumeData.projects} />
+      <ResumeSkills skills={resumeData.skills} />
+      <ResumeSoftSkills softSkills={resumeData.softSkills} />
       <ResumeEducation education={resumeData.education} />
+      <ResumeCertifications certifications={resumeData.certifications} />
       <ResumeLanguages languages={resumeData.languages} />
       <ResumeInterests interests={resumeData.interests} />
-    </main>
+    </div>
   );
 }

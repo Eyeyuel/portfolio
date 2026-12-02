@@ -1,15 +1,14 @@
 "use client";
 
-import React from "react";
 import { motion } from "motion/react";
 import { DotSquare } from "./dot-square";
 import { IncompleteSquare } from "./incomplete-square";
 import SimpleCard from "./simple-card";
+import { resumeData } from "@/data/resume";
 
-const SkeiilsSection = () => {
+const SkillsSection = () => {
   return (
-    <div>
-      {/* Changed from <span> to <div> to allow a <div> inside */}
+    <section aria-labelledby="home-skills-heading">
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -21,9 +20,10 @@ const SkeiilsSection = () => {
         }}
         className="text-xl text-card-foreground flex items-center gap-2 pb-6 pt-6"
       >
-        <span className="text-purple">#</span>
-        skills
-        {/* Animated line */}
+        <h2 id="home-skills-heading" className="flex items-center">
+          <span className="text-purple">#</span>
+          skills
+        </h2>
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: "25%" }}
@@ -33,44 +33,27 @@ const SkeiilsSection = () => {
         />
       </motion.div>
 
-      {/* Rest of layout unchanged */}
-      <div className="flex">
-        <div className="hidden lg:block relative w-2/5">
-          <DotSquare gap={2} className="top-50 right-30 grid-cols-5" />
-          <DotSquare gap={2} className="top-16 left-16 grid-cols-5" />
-          <IncompleteSquare className="w-[70px] h-[70px] top-10 right-30" />
+      <div className="flex gap-8">
+        <div className="hidden lg:block relative w-1/3 min-h-[280px]">
+          <DotSquare gap={2} className="top-48 right-24 grid-cols-5" />
+          <DotSquare gap={2} className="top-14 left-12 grid-cols-5" />
+          <IncompleteSquare className="w-[70px] h-[70px] top-10 right-24" />
           <IncompleteSquare className="bottom-10 right-5 w-[40px] h-[40px]" />
         </div>
         <div className="flex-1">
-          <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {resumeData.skills.map((category) => (
               <SimpleCard
-                title="Languages"
-                description="Typescript, JavaScript, Python"
+                key={category.name}
+                title={category.name}
+                description={category.skills.join(", ")}
               />
-            </div>
-            <div className="lg:space-y-4">
-              <SimpleCard
-                title="Databases"
-                description="PostgreSQL, MongoDB, MySQL, Redis"
-              />
-              <SimpleCard
-                title="Other"
-                description="REST API, Microservices, Tailwind, shadcn ui"
-              />
-            </div>
-            <div className="space-y-4">
-              <SimpleCard title="Tools" description="Git, Docker, RabbitMQ" />
-              <SimpleCard
-                title="FrameWorks"
-                description="Nestjs, Nextjs, React, Express"
-              />
-            </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-export default SkeiilsSection;
+export default SkillsSection;

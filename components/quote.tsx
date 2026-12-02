@@ -1,12 +1,9 @@
 "use client";
 
-import React from "react";
 import { motion } from "motion/react";
-import { Card, CardContent } from "./ui/card";
 import { QuoteIcon } from "lucide-react";
 
 const Quote = ({ text, by }: { text?: string; by?: string }) => {
-  // Stagger container variants (same as Hero)
   const containerVariants = {
     hidden: {},
     visible: {
@@ -17,7 +14,6 @@ const Quote = ({ text, by }: { text?: string; by?: string }) => {
     },
   };
 
-  // Item variants – spring in from below (same as Hero)
   const itemVariants = {
     hidden: { opacity: 0, y: 25 },
     visible: {
@@ -31,7 +27,6 @@ const Quote = ({ text, by }: { text?: string; by?: string }) => {
     },
   };
 
-  // Wobble for the quote icons
   const wobble = {
     rotate: [0, -12, 10, -6, 4, 0],
     transition: {
@@ -41,74 +36,49 @@ const Quote = ({ text, by }: { text?: string; by?: string }) => {
   };
 
   return (
-    <motion.div
+    <motion.figure
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
+      className="w-fit flex flex-col"
     >
-      <Card className="border-none w-fit gap-0 flex flex-col bg-transparent shadow-none">
-        {/* Quote text block – animated with spring */}
-        <motion.div variants={itemVariants}>
-          <CardContent className="relative border p-6 font-semibold text-lg">
-            {/* Top‑left icon with wobble */}
-            <motion.span
-              className="bg-background absolute -top-2.5 left-3 scale-x-[-1] inline-block"
-              initial={{ rotate: 0 }}
-              whileInView={wobble}
-              viewport={{ once: true }}
-            >
-              <QuoteIcon fill="none" stroke="currentColor" />
-            </motion.span>
+      <motion.blockquote variants={itemVariants}>
+        <div className="relative border p-6 font-semibold text-lg text-card-foreground">
+          <motion.span
+            aria-hidden="true"
+            className="bg-background absolute -top-2.5 left-3 scale-x-[-1] inline-block"
+            initial={{ rotate: 0 }}
+            whileInView={wobble}
+            viewport={{ once: true }}
+          >
+            <QuoteIcon fill="none" stroke="currentColor" />
+          </motion.span>
 
-            {/* Bottom‑right icon with wobble */}
-            <motion.span
-              className="bg-background absolute -bottom-2.5 right-3 inline-block"
-              initial={{ rotate: 0 }}
-              whileInView={wobble}
-              viewport={{ once: true }}
-            >
-              <QuoteIcon fill="none" stroke="currentColor" />
-            </motion.span>
+          <motion.span
+            aria-hidden="true"
+            className="bg-background absolute -bottom-2.5 right-3 inline-block"
+            initial={{ rotate: 0 }}
+            whileInView={wobble}
+            viewport={{ once: true }}
+          >
+            <QuoteIcon fill="none" stroke="currentColor" />
+          </motion.span>
 
-            {text}
-          </CardContent>
-        </motion.div>
+          {text}
+        </div>
+      </motion.blockquote>
 
-        {/* Author block – animated second */}
-        <motion.div className="self-end border p-6" variants={itemVariants}>
-          <CardContent>{by}</CardContent>
-        </motion.div>
-      </Card>
-    </motion.div>
+      {by && (
+        <motion.figcaption
+          className="self-end border border-t-0 px-6 py-4 text-card-foreground"
+          variants={itemVariants}
+        >
+          {by}
+        </motion.figcaption>
+      )}
+    </motion.figure>
   );
 };
 
 export default Quote;
-
-// import React from "react";
-// import { Card, CardContent } from "./ui/card";
-// import { QuoteIcon, TextQuote } from "lucide-react";
-
-// const Quote = ({ text, by }: { text?: string; by?: string }) => {
-//   return (
-//     <Card className="border-none w-fit gap-0 flex flex-col bg-transparent shadow-none">
-//       <CardContent className=" relative border p-6 font-semibold text-lg">
-//         <QuoteIcon
-//           className=" bg-background absolute -top-2.5 left-3 scale-x-[-1]"
-//           fill={"none"}
-//           stroke="currentcolor"
-//         />
-//         <QuoteIcon
-//           className=" bg-background absolute -bottom-2.5 right-3"
-//           fill={"none"}
-//           stroke="currentcolor"
-//         />
-//         {text}
-//       </CardContent>
-//       <CardContent className="self-end border p-6">{by}</CardContent>
-//     </Card>
-//   );
-// };
-
-// export default Quote;

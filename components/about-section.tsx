@@ -4,9 +4,10 @@ import { motion } from "motion/react";
 import { Card, CardDescription } from "./ui/card";
 import { DotSquare } from "./dot-square";
 import Image from "next/image";
+import Link from "next/link";
+import { resumeData } from "@/data/resume";
 
 const AboutSection = () => {
-  // Stagger container for the text paragraphs
   const containerVariants = {
     hidden: {},
     visible: {
@@ -17,7 +18,6 @@ const AboutSection = () => {
     },
   };
 
-  // Each paragraph slides up (same spring as hero / quote)
   const itemVariants = {
     hidden: { opacity: 0, y: 25 },
     visible: {
@@ -32,8 +32,7 @@ const AboutSection = () => {
   };
 
   return (
-    <div>
-      {/* ---- Animated heading ---- */}
+    <section aria-labelledby="home-about-heading">
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -45,9 +44,10 @@ const AboutSection = () => {
         }}
         className="text-xl text-card-foreground flex items-center gap-2 pb-6 pt-6"
       >
-        <span className="text-purple">#</span>
-        about-me
-        {/* Animated line */}
+        <h2 id="home-about-heading" className="flex items-center">
+          <span className="text-purple">#</span>
+          about-me
+        </h2>
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: "40%" }}
@@ -57,44 +57,34 @@ const AboutSection = () => {
         />
       </motion.div>
 
-      {/* ---- Content ---- */}
       <div className="w-full">
-        <Card className="flex md:flex-row justify-between bg-transparent border-none shadow-none">
-          {/* left side – staggered text */}
+        <Card className="flex md:flex-row justify-between gap-8 bg-transparent border-none shadow-none">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="px-5 md:p-0 basis-[50%] flex flex-col items-start justify-between **:text-foreground!"
+            className="px-5 md:p-0 basis-[55%] flex flex-col items-start gap-4 **:text-foreground!"
           >
-            <motion.div variants={itemVariants}>
-              <CardDescription>Hello, i&apos;m Eyuel!</CardDescription>
-            </motion.div>
+            {resumeData.about.paragraphs.map((paragraph, index) => (
+              <motion.div key={index} variants={itemVariants}>
+                <CardDescription className="leading-relaxed">
+                  {paragraph}
+                </CardDescription>
+              </motion.div>
+            ))}
 
-            <motion.div variants={itemVariants}>
-              <CardDescription>
-                I’m a full‑stack developer with experience building modern,
-                scalable, and user‑friendly web applications using both frontend
-                and backend technologies. I develop responsive applications from
-                scratch and turn ideas into reliable digital solutions with
-                clean and efficient system design.
-              </CardDescription>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <CardDescription>
-                Building software and solving real‑world problems through
-                technology is a strong passion of mine. I enjoy helping clients
-                create effective web solutions while continuously improving my
-                skills and staying up to date with modern technologies and
-                development practices.
-              </CardDescription>
+            <motion.div variants={itemVariants} className="pt-2">
+              <Link
+                href="/about"
+                className="inline-block border border-purple px-4 py-1.5 text-sm text-foreground hover:bg-purple hover:text-primary-foreground transition-colors"
+              >
+                Read more &#x21ad;
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* right side – image + decorators */}
-          <div className="hidden md:block basis-[50%] relative">
+          <div className="hidden md:block basis-[45%] relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.85 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -109,12 +99,11 @@ const AboutSection = () => {
               <Image
                 width={300}
                 height={200}
-                alt="face image"
-                src="./vercel.svg"
+                alt=""
+                src="/vercel.svg"
               />
             </motion.div>
 
-            {/* DotSquares already animate on their own (whileInView) */}
             <DotSquare
               gap={3}
               row={4}
@@ -124,7 +113,7 @@ const AboutSection = () => {
           </div>
         </Card>
       </div>
-    </div>
+    </section>
   );
 };
 

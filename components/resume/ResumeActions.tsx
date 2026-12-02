@@ -1,6 +1,5 @@
 import { Download, Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 interface ResumeActionsProps {
   resumeUrl: string;
@@ -9,8 +8,8 @@ interface ResumeActionsProps {
 
 export function ResumeActions({ resumeUrl, viewUrl }: ResumeActionsProps) {
   return (
-    <div className="flex gap-4 justify-center py-8">
-      <Link
+    <div className="flex flex-wrap gap-4 justify-center py-8">
+      <a
         href={resumeUrl}
         download
         className={cn(
@@ -18,11 +17,11 @@ export function ResumeActions({ resumeUrl, viewUrl }: ResumeActionsProps) {
           "text-foreground hover:bg-muted transition-colors",
         )}
       >
-        <Download className="h-4 w-4" />
+        <Download className="h-4 w-4" aria-hidden="true" />
         Download Resume
-      </Link>
+      </a>
 
-      <Link
+      <a
         href={viewUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -31,9 +30,9 @@ export function ResumeActions({ resumeUrl, viewUrl }: ResumeActionsProps) {
           "text-foreground hover:bg-muted transition-colors",
         )}
       >
-        <Eye className="h-4 w-4" />
+        <Eye className="h-4 w-4" aria-hidden="true" />
         View Resume
-      </Link>
+      </a>
     </div>
   );
 }

@@ -8,7 +8,7 @@
   <a href="https://eyuel-teklu-portfolio.vercel.app/">
     <img src="https://img.shields.io/badge/Live-Demo-000?style=for-the-badge&logo=vercel" alt="Live Demo"/>
   </a>
-  <img src="https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js"/>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
   <img src="https://img.shields.io/badge/Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind"/>
   <img src="https://img.shields.io/badge/Motion-8B5CF6?style=for-the-badge&logo=framer&logoColor=white" alt="Motion"/>
@@ -27,7 +27,7 @@
 
 ## 📖 About The Project
 
-This repository contains my personal portfolio website where I showcase my projects, technical skills, and experience as a **Full-Stack Developer**.
+This repository contains my personal portfolio website where I showcase my projects, technical skills, and experience as a **Full-Stack Developer**—covering full-stack web applications, AI-powered backends, Telegram bots, and mobile apps.
 
 The portfolio focuses on:
 
@@ -35,7 +35,7 @@ The portfolio focuses on:
 - Responsive design across all devices
 - Smooth animations and micro-interactions
 - Performance and accessibility
-- Professional presentation of projects and skills
+- Clear presentation of my projects, resume, and skills
 
 The goal of this project is to create a memorable experience while demonstrating my ability to build production-quality applications with modern web technologies.
 
@@ -46,7 +46,8 @@ The goal of this project is to create a memorable experience while demonstrating
 - 📱 Fully Responsive Design
 - 🌙 Dark & Light Mode
 - ⚡ Smooth Animations and Page Transitions
-- 🗂️ Project Showcase Section
+- 🗂️ Project Showcase Section (Featured & Smaller/In-Progress Builds)
+- 📄 Dedicated Resume Page
 - 👨‍💻 About Me & Skills Sections
 - 🔍 SEO Optimization
 - 📝 Open Graph & Metadata Support
@@ -57,16 +58,16 @@ The goal of this project is to create a memorable experience while demonstrating
 
 ## 🛠️ Tech Stack
 
-| Category      | Technologies            |
-| ------------- | ----------------------- |
-| Framework     | Next.js 14 (App Router) |
-| Language      | TypeScript              |
-| Styling       | Tailwind CSS            |
-| UI Components | shadcn/ui               |
-| Animations    | Motion                  |
-| Icons         | Lucide React            |
-| Fonts         | Fira Code               |
-| Deployment    | Vercel                  |
+| Category      | Technologies              |
+| ------------- | ------------------------- |
+| Framework     | Next.js 16 (App Router)   |
+| Language      | TypeScript                |
+| Styling       | Tailwind CSS v4           |
+| UI Components | shadcn/ui                 |
+| Animations    | Motion                    |
+| Icons         | Lucide React, React Icons |
+| Fonts         | Fira Code                 |
+| Deployment    | Vercel                    |
 
 ---
 
@@ -81,7 +82,7 @@ The goal of this project is to create a memorable experience while demonstrating
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/eyeyuel/portfolio.git
+git clone https://github.com/Eyeyuel/portfolio.git
 cd portfolio
 ```
 
@@ -134,12 +135,12 @@ To deploy your own version:
 ## 📂 Project Structure
 
 ```text
-src
+portfolio
 ├── app
 ├── components
-├── hooks
+├── data
 ├── lib
-├── styles
+├── public
 └── types
 ```
 
@@ -156,11 +157,11 @@ I'm currently open to:
 
 **Email:** [eyueltk@gmail.com](mailto:eyueltk@gmail.com)
 
-**Telegram:** @Eyuel_Teklu
+**Telegram:** [@Eyuel_Teklu](https://t.me/Eyuel_Teklu)
 
-**GitHub:** https://github.com/eyeyuel
+**GitHub:** https://github.com/Eyeyuel
 
-**LinkedIn:** YOUR_LINKEDIN_URL
+**LinkedIn:** https://www.linkedin.com/in/eyuel-teklu
 
 ---
 

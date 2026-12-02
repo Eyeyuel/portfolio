@@ -3,12 +3,15 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import ProjectCard from "./project-card";
-import nestjslogo from "@/public/nestjsLogo.png";
-import mekazino from "@/public/mekazino.png";
+import { resumeData } from "@/data/resume";
 
 export default function ProjectsSection() {
+  const featuredProjects = resumeData.projects.filter(
+    (project) => project.tier === "featured",
+  );
+
   return (
-    <div>
+    <section aria-labelledby="home-projects-heading">
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -20,44 +23,41 @@ export default function ProjectsSection() {
         }}
         className="text-xl text-card-foreground flex items-center gap-2 pb-6"
       >
-        <span className="text-purple">#</span>
-        projects
-        {/* Animated line – grows from left */}
+        <h2 id="home-projects-heading" className="flex items-center">
+          <span className="text-purple">#</span>
+          projects
+        </h2>
         <motion.div
           initial={{ width: 0 }}
-          whileInView={{ width: "55%" }}
+          whileInView={{ width: "45%" }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
           className="h-0.5 bg-purple"
         />
-        <Link className="hidden lg:block text-base ml-auto" href="/projects">
+        <Link
+          className="text-sm sm:text-base ml-auto hover:text-purple transition-colors"
+          href="/projects"
+        >
           View all ⟿
         </Link>
       </motion.div>
 
-      {/* ---- Grid (cards already have their own entrance) ---- */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-        <ProjectCard
-          src={nestjslogo}
-          description="nx monorepo, nestjs, microservices, rabbitmq"
-          title="Multi-Tenant Inventory Management System"
-          btnText="github"
-          url="https://github.com/Eyeyuel/inventory-system"
-        />
-        <ProjectCard
-          src={nestjslogo}
-          description="nextjs for both backend and frontend, tailwind"
-          title="Real Estate Payment Management System"
-        />
-        <ProjectCard
-          src={mekazino}
-          description="nextjs, tailwind, shadcn ui, zustand, typescript"
-          title="Mekazino Inventory Management System"
-          description2="string"
-          btnText="string"
-          url="https://github.com/Eyeyuel/inventory-app"
-        />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {featuredProjects.map((project) => (
+          <ProjectCard
+            key={project.title}
+            src={project.image}
+            role={project.role}
+            status={project.status}
+            techStack={project.techStack}
+            title={project.title}
+            description2={project.description}
+            btnText={project.githubUrl ? "github" : undefined}
+            url={project.githubUrl}
+            liveUrl={project.liveUrl}
+          />
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

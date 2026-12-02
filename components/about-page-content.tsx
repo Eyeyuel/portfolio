@@ -5,10 +5,9 @@ import { Card, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
 import Title from "@/components/title";
 import { DotSquare } from "@/components/dot-square";
+import { resumeData } from "@/data/resume";
 
-// Replace the static content with this animated version
 export default function AboutPageContent() {
-  // Stagger container for the text paragraphs
   const containerVariants = {
     hidden: {},
     visible: {
@@ -34,10 +33,10 @@ export default function AboutPageContent() {
 
   return (
     <div>
-      {/* Title – already animated by your Title component */}
-      <Title symbol="/">about-me</Title>
+      <Title as="h1" symbol="/">
+        about-me
+      </Title>
 
-      {/* Subheading */}
       <motion.p
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -50,47 +49,28 @@ export default function AboutPageContent() {
         }}
         className="text-card-foreground"
       >
-        Who am i?
+        Who am I?
       </motion.p>
 
-      <div className="mt-20">
+      <div className="mt-12">
         <div className="w-full">
-          <Card className="flex flex-row justify-between bg-transparent border-none shadow-none">
-            {/* left side – staggered text paragraphs */}
+          <Card className="flex flex-col md:flex-row justify-between gap-8 bg-transparent border-none shadow-none">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="flex flex-col items-start justify-between"
+              className="basis-[58%] flex flex-col items-start gap-4"
             >
-              <motion.div variants={itemVariants}>
-                <CardDescription>Hello, i&apos;m Eyuel!</CardDescription>
-              </motion.div>
-
-              <motion.div variants={itemVariants}>
-                <CardDescription>
-                  I’m a full‑stack developer with experience building modern,
-                  scalable, and user‑friendly web applications using both
-                  frontend and backend technologies. I develop responsive
-                  applications from scratch and turn ideas into reliable digital
-                  solutions with clean and efficient system design.
-                </CardDescription>
-              </motion.div>
-
-              <motion.div variants={itemVariants}>
-                <br />
-                <CardDescription>
-                  Building software and solving real‑world problems through
-                  technology is a strong passion of mine. I enjoy helping
-                  clients create effective web solutions while continuously
-                  improving my skills and staying up to date with modern
-                  technologies and development practices.
-                </CardDescription>
-              </motion.div>
+              {resumeData.about.paragraphs.map((paragraph, index) => (
+                <motion.div key={index} variants={itemVariants}>
+                  <CardDescription className="text-foreground/90 leading-relaxed text-sm sm:text-base">
+                    {paragraph}
+                  </CardDescription>
+                </motion.div>
+              ))}
             </motion.div>
 
-            {/* right side – image with spring scale‑in */}
             <motion.div
               initial={{ opacity: 0, scale: 0.85 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -101,17 +81,16 @@ export default function AboutPageContent() {
                 damping: 15,
                 delay: 0.2,
               }}
-              className="hidden md:block basis-[50%] relative"
+              className="hidden md:block basis-[42%] relative"
             >
               <Image
                 width={300}
                 height={200}
-                alt="face image"
+                alt=""
                 className="w-auto h-auto"
-                src="./vercel.svg"
+                src="/vercel.svg"
               />
 
-              {/* DotSquares already animated via their own components */}
               <DotSquare
                 gap={3}
                 row={4}

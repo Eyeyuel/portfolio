@@ -5,17 +5,17 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 
 export function ModeToggle() {
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
 
   return (
-    <>
-      <Button
-        variant={"link"}
-        className="scale-150 cursor-pointer"
-        onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      >
-        <SunMoon />
-      </Button>
-    </>
+    <Button
+      type="button"
+      variant="link"
+      aria-label="Toggle color theme"
+      className="scale-150 cursor-pointer"
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
+    >
+      <SunMoon aria-hidden="true" />
+    </Button>
   );
 }
